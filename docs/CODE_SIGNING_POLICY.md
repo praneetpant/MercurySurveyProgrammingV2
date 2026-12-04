@@ -18,6 +18,10 @@ The following Windows release artifacts are intended to be signed:
 
 Debug builds, local test builds, and manually edited binaries should not be signed as production releases.
 
+## Public Repository
+
+https://github.com/praneetpant/MercurySurveyProgrammingV2
+
 ## Release Source
 
 Production signing should only be requested for artifacts built from the public source repository and a tagged release commit.
@@ -57,3 +61,4 @@ The application does not intentionally transmit local project contents except wh
 Release packages must not include real tokens, private keys, passwords, or production secrets. Placeholder files may be packaged only when they are empty or contain non-secret sample values.
 
 Installer packages should be scanned before release and submitted to Microsoft Defender as a false positive if they are incorrectly detected.
+

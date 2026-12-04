@@ -16,9 +16,9 @@ Production use requires a valid account on the configured Dimensions server and 
 
 ## Eligibility Checklist
 
-- [ ] Public source repository exists.
-- [ ] Repository contains an OSI-approved open-source license.
-- [ ] README links to `docs/CODE_SIGNING_POLICY.md`.
+- [x] Public source repository exists: https://github.com/praneetpant/MercurySurveyProgrammingV2
+- [x] Repository contains an OSI-approved open-source license: MIT.
+- [x] README links to `docs/CODE_SIGNING_POLICY.md`.
 - [ ] Download/release page links to the code signing policy.
 - [ ] Project has already released the Windows installer format that should be signed.
 - [ ] Release artifacts do not include real secrets.
@@ -32,7 +32,7 @@ SignPath Foundation requires an OSI-approved open-source license and no propriet
 
 Recommended simple license for permissive release: MIT.
 
-Do not add a license file until the project owner explicitly chooses the license.
+The public source tree currently uses the MIT License.
 
 ## Artifacts To Sign
 
@@ -67,3 +67,4 @@ For each release:
 - Submit false positives to Microsoft Defender Security Intelligence.
 - Avoid installer packers or bootstrapper patterns that resemble malware behavior where possible.
 - Prefer a standard installer tool such as WiX Toolset or Inno Setup over IExpress for future releases.
+
