@@ -1,0 +1,40 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [ published ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build application
+        run: msbuild "Mercury Survey Programming.sln" /restore /p:Configuration=Release /p:Platform="Any CPU"
+
+      - name: Build installer
+        shell: pwsh
+        run: ./Installer/build-installer.ps1
+
+      - name: Upload unsigned build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mercury-survey-programming-v2-unsigned
+          path: |
+            Mercury Survey Programming/bin/Release/Mercury Survey Programming V2.exe
+            Installer/Output/*.exe
+
+# SignPath Foundation setup note:
+# Keep this workflow public and deterministic. After SignPath project approval,
+# connect the GitHub repository/release workflow in SignPath and let SignPath
+# produce the Authenticode-signed release artifacts from the trusted build.

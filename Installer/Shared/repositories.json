@@ -1,0 +1,9 @@
+{
+  "default": {
+    "displayName": "Configure your Dimensions template repository",
+    "repositoryUrl": "",
+    "branch": "main",
+    "githubTokenEncrypted": "",
+    "templates": {}
+  }
+}

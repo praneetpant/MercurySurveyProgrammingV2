@@ -1,0 +1,27 @@
+.vs/
+*.user
+*.suo
+*.log
+*.pdb
+*.cache
+*.exe
+*.msi
+*.zip
+
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+Installer/Output/
+Installer/Package/
+Installer/Redist/
+Installer/Bootstrap/*.exe
+
+Installer/Shared/source-repo-token.txt
+Installer/Shared/shared-config-token.txt
+Installer/Shared/tokens-backup.encrypted.json
+Installer/Shared/github-app.json
+Installer/Shared/*.private.json
+Mercury Survey Programming/bin/
+Mercury Survey Programming/obj/

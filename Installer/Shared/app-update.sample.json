@@ -1,0 +1,8 @@
+{
+  "version": "2.1.0",
+  "channel": "Stable",
+  "packageType": "installer",
+  "installerUrl": "https://github.com/praneetpant/setupshared/releases/download/v2.1.0/setup-v2.1.0.exe",
+  "sha256": "f117e091e219fb1e02eb7b1c6c1506641c84f9183b3b185656e72567ce8fe4d3",
+  "releaseNotes": "Public sample manifest. Replace URLs and hash for your release channel."
+}
