@@ -159,8 +159,12 @@ namespace MercurySurveyBranchManager
                 var removeKeys = mapObj.Keys.Where(k => string.Equals(SharedConfig.NormalizeKey(k), key, StringComparison.OrdinalIgnoreCase)).ToList();
                 foreach (var rk in removeKeys) mapObj.Remove(rk);
                 object deletedObj;
-                if (mapObj.TryGetValue("deletedTemplates", out deletedObj) && deletedObj is object[] arr)
-                    mapObj["deletedTemplates"] = arr.Where(x => !string.Equals(SharedConfig.NormalizeKey(Convert.ToString(x)), key, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (mapObj.TryGetValue("deletedTemplates", out deletedObj))
+                {
+                    var arr = deletedObj as object[];
+                    if (arr != null)
+                        mapObj["deletedTemplates"] = arr.Where(x => !string.Equals(SharedConfig.NormalizeKey(Convert.ToString(x)), key, StringComparison.OrdinalIgnoreCase)).ToArray();
+                }
             }
             var updated = serializer.Serialize(root);
             await GithubClient.UploadTextFileAsync(_config.RepositoryUrl, _config.SharedBranch, _config.Token, "repositories.json", PrettyJson(updated), "Remove deleted template branch metadata");
@@ -255,7 +259,7 @@ namespace MercurySurveyBranchManager
                     var res = await c.GetAsync("https://api.github.com/repos/" + repo.Item1 + "/" + repo.Item2 + "/branches?per_page=100&page=" + page);
                     var text = await res.Content.ReadAsStringAsync(); if (!res.IsSuccessStatusCode) throw new InvalidOperationException("GitHub branch list failed: HTTP " + (int)res.StatusCode + " " + text);
                     var arr = new JavaScriptSerializer().DeserializeObject(text) as object[]; if (arr == null || arr.Length == 0) break;
-                    foreach (Dictionary<string, object> item in arr) if (item.TryGetValue("name", out var n)) result.Add(Convert.ToString(n));
+                    foreach (Dictionary<string, object> item in arr) { object n; if (item.TryGetValue("name", out n)) result.Add(Convert.ToString(n)); }
                     if (arr.Length < 100) break;
                 }
             }
@@ -281,7 +285,7 @@ namespace MercurySurveyBranchManager
             var repo = ParseRepo(repoUrl); string sha = null; using (var c = Client(token))
             {
                 var existing = await c.GetAsync("https://api.github.com/repos/" + repo.Item1 + "/" + repo.Item2 + "/contents/" + path + "?ref=" + Uri.EscapeDataString(branch));
-                if (existing.IsSuccessStatusCode) { var obj = new JavaScriptSerializer().DeserializeObject(await existing.Content.ReadAsStringAsync()) as Dictionary<string, object>; if (obj != null && obj.TryGetValue("sha", out var s)) sha = Convert.ToString(s); }
+                if (existing.IsSuccessStatusCode) { var obj = new JavaScriptSerializer().DeserializeObject(await existing.Content.ReadAsStringAsync()) as Dictionary<string, object>; object s; if (obj != null && obj.TryGetValue("sha", out s)) sha = Convert.ToString(s); }
                 var body = new Dictionary<string, object> { { "message", message }, { "branch", branch }, { "content", Convert.ToBase64String(Encoding.UTF8.GetBytes(text)) } }; if (!string.IsNullOrWhiteSpace(sha)) body["sha"] = sha;
                 var res = await c.PutAsync("https://api.github.com/repos/" + repo.Item1 + "/" + repo.Item2 + "/contents/" + path, new StringContent(new JavaScriptSerializer().Serialize(body), Encoding.UTF8, "application/json"));
                 var response = await res.Content.ReadAsStringAsync(); if (!res.IsSuccessStatusCode) throw new InvalidOperationException("GitHub file upload failed: HTTP " + (int)res.StatusCode + " " + response);
