@@ -23,9 +23,12 @@ namespace MercurySurveyProgrammingV2Reset
                 DeleteDirectory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DownloadRepoShell"));
                 using (var key = Registry.CurrentUser.OpenSubKey(@"Software", true))
                 {
-                    try { key?.DeleteSubKeyTree("Mercury Survey Programming V2", false); } catch { }
-                    try { key?.DeleteSubKeyTree("Mercury Survey Programming", false); } catch { }
-                    try { key?.DeleteSubKeyTree("DownloadRepoShell", false); } catch { }
+                    if (key != null)
+                    {
+                        try { key.DeleteSubKeyTree("Mercury Survey Programming V2", false); } catch { }
+                        try { key.DeleteSubKeyTree("Mercury Survey Programming", false); } catch { }
+                        try { key.DeleteSubKeyTree("DownloadRepoShell", false); } catch { }
+                    }
                 }
                 MessageBox.Show("Reset completed. Next app run will recreate local settings from the installed configuration.", "Mercury Survey Programming V2 Reset", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
